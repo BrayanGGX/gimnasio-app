@@ -11,11 +11,11 @@
 })(typeof self !== 'undefined' ? self : this, function (N) {
   'use strict';
 
-  const USUARIOS_DEMO = [
-    { nombre: 'Laura Méndez Ortiz', usuario: 'encargado', contrasena: 'encargado123', rol: 'Encargado' },
-    { nombre: 'Diego Ramírez Soto', usuario: 'recepcion', contrasena: 'recepcion123', rol: 'Recepcion' },
-    { nombre: 'Iván Torres Medina', usuario: 'entrenador', contrasena: 'entrenador123', rol: 'Entrenador' },
-    { nombre: 'Paola Ríos Gutiérrez', usuario: 'entrenador2', contrasena: 'entrenador123', rol: 'Entrenador' },
+    const USUARIOS_DEMO = [
+    { nombre: 'Brayan González García', usuario: 'encargado', contrasena: 'encargado123', rol: 'Encargado' },
+    { nombre: 'Fabiola Bernal Sánchez', usuario: 'recepcion', contrasena: 'recepcion123', rol: 'Recepcion' },
+    { nombre: 'Brian Colín Hernández', usuario: 'entrenador', contrasena: 'entrenador123', rol: 'Entrenador' },
+    { nombre: 'Elías Josué Montes Valdez', usuario: 'entrenador2', contrasena: 'entrenador123', rol: 'Entrenador' },
     { nombre: 'Raúl Castillo Vega', usuario: 'entrenador3', contrasena: 'entrenador123', rol: 'Entrenador' }
   ];
 
