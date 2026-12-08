@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama de navegación - IRON CORE</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 35px;
+        background: #e9eaed;
+        font-family: Arial, sans-serif;
+        color: #17191d;
+    }
+
+    .diagrama {
+        max-width: 1050px;
+        margin: auto;
+        padding: 35px 45px;
+        background: white;
+        border-radius: 10px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 25px;
+        margin: 0 0 35px;
+    }
+
+    .principal {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cuadro {
+        background: #17191d;
+        color: white;
+        padding: 17px 25px;
+        text-align: center;
+        border-radius: 7px;
+        font-size: 16px;
+        font-weight: bold;
+        width: 230px;
+    }
+
+    .naranja {
+        background: #f47721;
+        color: white;
+    }
+
+    .flecha {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 58px;
+        color: #555;
+    }
+
+    .linea {
+        height: 37px;
+        border-left: 2px solid #666;
+    }
+
+    .punta {
+        font-size: 23px;
+        line-height: 17px;
+    }
+
+    .conexion {
+        width: 83.33%;
+        height: 32px;
+        border-top: 2px solid #777;
+        border-left: 2px solid #777;
+        border-right: 2px solid #777;
+        margin: 0 auto;
+    }
+
+    .modulos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+    }
+
+    .modulo {
+        border: 2px solid #dedede;
+        border-radius: 7px;
+        padding: 18px 10px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: bold;
+        background: #f7f7f7;
+    }
+
+    .modulo.alertas {
+        border-color: #f47721;
+        background: #fff2e8;
+    }
+
+    .seguimiento {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .etiqueta {
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .nota {
+        text-align: center;
+        font-size: 13px;
+        color: #666;
+        margin-top: 25px;
+    }
+
+    @media (max-width: 650px) {
+        body {
+            padding: 10px;
+        }
+
+        .diagrama {
+            padding: 20px 12px;
+        }
+
+        .modulos {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .conexion {
+            width: 75%;
+        }
+
+        .modulo {
+            font-size: 12px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="diagrama">
+
+    <h1>Flujo de navegación - IRON CORE</h1>
+
+    <div class="principal">
+        <div class="cuadro">Inicio de sesión</div>
+
+        <div class="flecha">
+            <div class="linea"></div>
+            <div class="punta">↓</div>
+        </div>
+
+        <div class="cuadro naranja">Panel principal</div>
+
+        <div class="flecha">
+            <div class="linea"></div>
+            <div class="punta">↓</div>
+        </div>
+    </div>
+
+    <div class="conexion"></div>
+
+    <div class="modulos">
+        <div class="modulo">Gestión de miembros</div>
+        <div class="modulo">Membresías y pagos</div>
+        <div class="modulo">Registro de asistencias</div>
+        <div class="modulo">Rutinas</div>
+        <div class="modulo alertas">Alertas de miembros en riesgo</div>
+        <div class="modulo">Reportes</div>
+        <div class="modulo">Administración</div>
+    </div>
+
+    <div class="seguimiento">
+        <div class="etiqueta">Desde el módulo de Alertas</div>
+
+        <div class="flecha">
+            <div class="linea"></div>
+            <div class="punta">↓</div>
+        </div>
+
+        <div class="cuadro naranja">
+            Registro de seguimiento
+        </div>
+    </div>
+
+    <p class="nota">
+        El menú lateral muestra solo los módulos permitidos para cada rol (Encargado, Recepción, Entrenador). Desde él se puede regresar al panel principal
+        o cerrar sesión para volver al inicio.
+    </p>
+
+</div>
+
+</body>
+</html>

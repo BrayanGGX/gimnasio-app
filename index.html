@@ -1,11 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+    <meta name="description" content="IRON CORE - Sistema de Gestión y Retención de Miembros para gimnasio">
+    <title>IRON CORE - Inicio de sesión</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
-    <h1>HolaMundo</h1>
+<body class="pagina-login">
+
+    <main class="login">
+        <div class="logo">
+            <h1>IRON <span>CORE</span></h1>
+            <p>Sistema de Gestión y Retención de Miembros</p>
+        </div>
+
+        <form id="formLogin" novalidate>
+            <h2>Iniciar sesión</h2>
+
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" name="usuario" placeholder="Ingrese su usuario" autocomplete="username" required autofocus>
+
+            <label for="contrasena">Contraseña</label>
+            <div class="campo-contrasena">
+                <input type="password" id="contrasena" name="contrasena" placeholder="Ingrese su contraseña" autocomplete="current-password" required>
+                <button type="button" id="verContrasena" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+            </div>
+
+            <button type="submit">Ingresar</button>
+        </form>
+
+        <div class="demo-credenciales" id="credencialesDemo" hidden>
+            <p><strong>Modo demostración.</strong> Elija un usuario de prueba:</p>
+            <button type="button" data-u="encargado" data-p="encargado123">Encargado</button>
+            <button type="button" data-u="recepcion" data-p="recepcion123">Recepción</button>
+            <button type="button" data-u="entrenador" data-p="entrenador123">Entrenador</button>
+        </div>
+
+        <p class="pie">IRON CORE · Instituto Tecnológico de Zitácuaro · Ingeniería de Software y Programación Web</p>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/nucleo.js"></script>
+    <script src="js/datos-demo.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/paginas/login.js"></script>
 </body>
 </html>
