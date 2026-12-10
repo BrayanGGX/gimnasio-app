@@ -23,6 +23,20 @@ function crearRepo(conexion) {
     return { sql: ' WHERE ' + partes.join(' AND '), valores };
   }
 
+  /* Equivale a los triggers trg_miembro_entrenador_* y trg_rutina_entrenador_*:
+     el entrenador asignado debe existir y tener rol Entrenador. Así la regla
+     se cumple también en bases de datos sin triggers (TiDB Cloud). */
+  async function validarEntrenadorBD(t, obj, esInsercion) {
+    if (t !== 'MIEMBRO' && t !== 'RUTINA') return;
+    if (obj.idEntrenador === undefined) { if (esInsercion && t === 'RUTINA') throw errorRegla('El usuario que elabora la rutina debe tener rol Entrenador'); return; }
+    if (obj.idEntrenador === null) { if (t === 'RUTINA') throw errorRegla('El usuario que elabora la rutina debe tener rol Entrenador'); return; }
+    const [f] = await conexion.query('SELECT rol FROM `USUARIO_SISTEMA` WHERE `idUsuarioSistema` = ?', [Number(obj.idEntrenador)]);
+    if (!f[0] || f[0].rol !== 'Entrenador') {
+      throw errorRegla(t === 'MIEMBRO' ? 'El entrenador asignado al miembro debe tener rol Entrenador' : 'El usuario que elabora la rutina debe tener rol Entrenador');
+    }
+  }
+  function errorRegla(msg) { const e = new Error(msg); e.sqlState = '45000'; e.sqlMessage = msg; return e; }
+
   return {
     async listar(t, donde) {
       const f = filtro(t, donde);
@@ -34,6 +48,7 @@ function crearRepo(conexion) {
       return filas[0] || null;
     },
     async insertar(t, obj) {
+      await validarEntrenadorBD(t, obj, true);
       const c = def(t).columnas.filter((x) => x !== def(t).pk && obj[x] !== undefined);
       const [r] = await conexion.query('INSERT INTO `' + t + '` (' + c.map((x) => '`' + x + '`').join(', ') + ') VALUES (' + c.map(() => '?').join(', ') + ')', c.map((x) => obj[x]));
       return Object.assign({}, obj, { [def(t).pk]: r.insertId });
@@ -41,6 +56,7 @@ function crearRepo(conexion) {
     async actualizar(t, id, cambios) {
       const c = Object.keys(cambios).filter((x) => x !== def(t).pk && def(t).columnas.includes(x));
       if (!c.length) return this.obtener(t, id);
+      await validarEntrenadorBD(t, cambios, false);
       await conexion.query('UPDATE `' + t + '` SET ' + c.map((x) => '`' + x + '` = ?').join(', ') + ' WHERE `' + def(t).pk + '` = ?', c.map((x) => cambios[x]).concat([Number(id)]));
       return this.obtener(t, id);
     },

@@ -5,7 +5,7 @@ API REST que guarda la información en MySQL. Usa las mismas reglas de negocio q
 ## Requisitos
 
 - Node.js 18 o superior
-- MySQL 8.0.16 o superior (también funciona con MariaDB 10.6+)
+- MySQL 8.4 LTS (o 8.0.16 en adelante), MariaDB 10.6+ o **TiDB Cloud** (compatible con MySQL, gratis en la nube)
 
 ## Instalación local
 
@@ -69,15 +69,9 @@ mysql -u usuario_respaldo -p ironcore_gym < respaldo_ironcore_AAAA-MM-DD.sql
 
 El Encargado también puede descargar un respaldo en JSON desde **Administración → Respaldo de información**.
 
-## Publicar el backend en internet
+## Publicar en la nube (base de datos + backend)
 
-GitHub Pages **solo** publica la parte visual (HTML, CSS y JS); no puede ejecutar Node.js ni MySQL. Para el modo `api` necesita:
+La guía paso a paso, con TiDB Cloud (base de datos gratuita) y Render (servidor Node.js), está en **[../docs/GUIA_NUBE.md](../docs/GUIA_NUBE.md)**.
 
-1. **Una base de datos MySQL en la nube.** Cree la base y ejecute `db/schema.sql` en ella.
-2. **Un servicio que ejecute Node.js** (por ejemplo Render o Railway; revise sus planes vigentes). Configure:
-   - Carpeta raíz: el repositorio completo (el backend usa `../js/nucleo.js`).
-   - Comando de instalación: `cd backend && npm install`
-   - Comando de inicio: `cd backend && npm start`
-   - Variables de entorno: las mismas de `.env.example`, con `CORS_ORIGIN=https://<su-usuario>.github.io`.
-3. Ejecute una vez `npm run seed` (o `seed:vacio`) apuntando a la base en la nube.
-4. Cambie `js/config.js` a `MODO: 'api'` con la dirección pública del backend (debe ser `https://`), y suba el cambio a GitHub.
+- Con TiDB Cloud use `db/schema-tidb.sql` (TiDB no soporta triggers; la regla del entrenador la valida el backend).
+- Con un MySQL propio use `db/schema.sql` (incluye los triggers).

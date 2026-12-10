@@ -112,7 +112,9 @@ js/datos-demo.js          Generador de datos de demostración (compartido)
 js/api.js                 Capa de datos del navegador (localStorage o API)
 js/comun.js               Menú, tablas, ventanas, formatos, ficha del miembro
 js/paginas/*.js           Lógica de cada pantalla
-backend/                  API Node.js + Express + MySQL
+backend/                  API Node.js + Express + MySQL / TiDB Cloud
+render.yaml               Despliegue del backend en Render
+docs/GUIA_NUBE.md         Guía paso a paso para poner todo en la nube
 docs/                     Diagrama de navegación
 ```
 

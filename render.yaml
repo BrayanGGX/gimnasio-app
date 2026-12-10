@@ -1,0 +1,28 @@
+# Despliegue del backend en Render (Blueprint). Los valores secretos se capturan en el panel de Render.
+services:
+  - type: web
+    name: ironcore-api
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/salud
+    envVars:
+      - key: TZ
+        value: America/Mexico_City
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: ironcore_gym
+      - key: DB_SSL
+        value: "true"
+      - key: CORS_ORIGIN
+        value: https://brayanggx.github.io
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

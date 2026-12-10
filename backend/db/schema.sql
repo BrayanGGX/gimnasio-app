@@ -1,7 +1,7 @@
 -- =====================================================================
 -- IRON CORE - Modelo físico de la base de datos
 -- Tomado de "Especificación del Modelado de Base de Datos" (Rev. 1.0)
--- Motor: MySQL 8.0.16 o superior (InnoDB, utf8mb4)
+-- Motor: MySQL 8.4 LTS (o 8.0.16 o superior) (InnoDB, utf8mb4)
 -- Uso:  mysql -u root -p < db/schema.sql
 -- =====================================================================
 CREATE DATABASE IF NOT EXISTS ironcore_gym
