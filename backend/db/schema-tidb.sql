@@ -77,7 +77,7 @@ CREATE TABLE ASISTENCIA (
   idMiembro INT NOT NULL,
   idUsuarioSistema INT NOT NULL,
   fecha DATE NOT NULL DEFAULT (CURRENT_DATE),
-  horaEntrada TIME NOT NULL DEFAULT (CURRENT_TIME),
+  horaEntrada TIME NOT NULL,
   CONSTRAINT uq_asistencia_miembro_dia UNIQUE (idMiembro, fecha),
   CONSTRAINT fk_asistencia_miembro FOREIGN KEY (idMiembro) REFERENCES MIEMBRO(idMiembro),
   CONSTRAINT fk_asistencia_usuario FOREIGN KEY (idUsuarioSistema) REFERENCES USUARIO_SISTEMA(idUsuarioSistema)
