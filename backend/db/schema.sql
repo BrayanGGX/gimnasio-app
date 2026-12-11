@@ -1,9 +1,3 @@
--- =====================================================================
--- IRON CORE - Modelo físico de la base de datos
--- Tomado de "Especificación del Modelado de Base de Datos" (Rev. 1.0)
--- Motor: MySQL 8.4 LTS (o 8.0.16 o superior) (InnoDB, utf8mb4)
--- Uso:  mysql -u root -p < db/schema.sql
--- =====================================================================
 CREATE DATABASE IF NOT EXISTS ironcore_gym
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ironcore_gym;
@@ -137,13 +131,11 @@ CREATE TABLE SEGUIMIENTO (
   CONSTRAINT fk_seg_usuario FOREIGN KEY (idUsuarioSistema) REFERENCES USUARIO_SISTEMA(idUsuarioSistema)
 ) ENGINE=InnoDB;
 
--- 7.3 Índices
 CREATE INDEX idx_asistencia_fecha ON ASISTENCIA (fecha);
 CREATE INDEX idx_membresia_vencimiento ON MEMBRESIA (estado, fechaVencimiento);
 CREATE INDEX idx_pago_fecha ON PAGO (fechaPago);
 CREATE INDEX idx_alerta_estado ON ALERTA_RIESGO (estado, prioridad);
 
--- 7.4 Triggers
 DELIMITER $$
 CREATE TRIGGER trg_miembro_entrenador_bi BEFORE INSERT ON MIEMBRO FOR EACH ROW
 BEGIN
@@ -176,7 +168,6 @@ BEGIN
 END$$
 DELIMITER ;
 
--- 7.5 Vista para el reporte de miembros en riesgo (RF-04)
 CREATE VIEW V_MIEMBROS_EN_RIESGO AS
 SELECT a.idAlerta, m.idMiembro, m.nombre, m.telefono,
        a.frecuenciaHabitual, a.frecuenciaActual, a.porcentajeCaida, a.prioridad, a.fechaGeneracion,

@@ -1,10 +1,6 @@
-/* =====================================================================
+/* 
    IRON CORE - Generador de datos de demostración
-   Genera ~180 miembros con membresías, pagos, asistencias de los
-   últimos 4 meses, rutinas, alertas y seguimientos. Las fechas se
-   calculan respecto al día de hoy para que la demo siempre esté al día.
-   Se usa en el navegador (modo local) y en backend/seed.js (MySQL).
-   ===================================================================== */
+   */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./nucleo.js'));
   else raiz.DatosDemo = fabrica(raiz.Nucleo);
@@ -51,7 +47,7 @@
       ej: [['Prensa de piernas', 3, 12], ['Pecho en máquina', 3, 12], ['Jalón al pecho', 3, 12], ['Abdominales en máquina', 3, 15]] }
   ];
 
-  function rng(semilla) {           // generador pseudoaleatorio con semilla (mulberry32)
+  function rng(semilla) {           
     let a = semilla >>> 0;
     return function () {
       a = (a + 0x6D2B79F5) >>> 0;

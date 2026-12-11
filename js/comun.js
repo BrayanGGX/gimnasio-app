@@ -1,8 +1,6 @@
-/* =====================================================================
+/* 
    IRON CORE - Funciones comunes de la interfaz
-   Menú lateral por rol, ventanas modales, avisos, tablas con orden y
-   paginación, formatos de fecha/dinero y ficha de detalle del miembro.
-   ===================================================================== */
+  */
 (function () {
   'use strict';
   const N = window.Nucleo;

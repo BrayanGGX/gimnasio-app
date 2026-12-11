@@ -1,13 +1,6 @@
-/* =====================================================================
+/* 
    IRON CORE - Capa de datos del frontend
-   ---------------------------------------------------------------------
-   Todas las pantallas usan únicamente este objeto (window.Api):
-     Api.login(usuario, contrasena)
-     Api.sesion() / Api.cerrarSesion()
-     Api.datos()                -> información visible para el rol
-     Api.ejecutar(op, params)   -> operaciones (registrar pago, etc.)
-   Según config.js trabaja con localStorage o con el backend (MySQL).
-   ===================================================================== */
+   */
 (function () {
   'use strict';
   const CFG = window.IRONCORE_CONFIG || { MODO: 'local' };

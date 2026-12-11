@@ -1,10 +1,3 @@
--- =====================================================================
--- IRON CORE - Modelo físico de la base de datos
--- Tomado de "Especificación del Modelado de Base de Datos" (Rev. 1.0)
--- Versión para TiDB Cloud (compatible con MySQL, sin triggers).
--- Si usa un MySQL 8.4 propio, use db/schema.sql (incluye los triggers).
--- Uso:  mysql -h HOST -P 4000 -u USUARIO -p --ssl-mode=VERIFY_IDENTITY < db/schema-tidb.sql
--- =====================================================================
 CREATE DATABASE IF NOT EXISTS ironcore_gym
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ironcore_gym;
@@ -138,17 +131,12 @@ CREATE TABLE SEGUIMIENTO (
   CONSTRAINT fk_seg_usuario FOREIGN KEY (idUsuarioSistema) REFERENCES USUARIO_SISTEMA(idUsuarioSistema)
 ) ENGINE=InnoDB;
 
--- 7.3 Índices
+
 CREATE INDEX idx_asistencia_fecha ON ASISTENCIA (fecha);
 CREATE INDEX idx_membresia_vencimiento ON MEMBRESIA (estado, fechaVencimiento);
 CREATE INDEX idx_pago_fecha ON PAGO (fechaPago);
 CREATE INDEX idx_alerta_estado ON ALERTA_RIESGO (estado, prioridad);
 
--- 7.4 Triggers
--- (No aplica en TiDB Cloud: no soporta triggers. La regla "el entrenador debe tener
---  rol Entrenador" la valida el backend en repo-mysql.js y en js/nucleo.js.)
-
--- 7.5 Vista para el reporte de miembros en riesgo (RF-04)
 CREATE VIEW V_MIEMBROS_EN_RIESGO AS
 SELECT a.idAlerta, m.idMiembro, m.nombre, m.telefono,
        a.frecuenciaHabitual, a.frecuenciaActual, a.porcentajeCaida, a.prioridad, a.fechaGeneracion,

@@ -1,25 +1,15 @@
-/* =====================================================================
+/* 
    IRON CORE - Núcleo del sistema (reglas de negocio + motor de alertas)
-   ---------------------------------------------------------------------
-   Este archivo se usa en DOS lugares:
-     1) En el navegador (modo "local", GitHub Pages).
-     2) En el backend Node.js + Express (modo "api", con MySQL).
-   Así las reglas de negocio están escritas una sola vez.
-
-   Cada servicio recibe:
-     - repo   : objeto que sabe leer/escribir datos (localStorage o MySQL)
-     - sesion : usuario del sistema que realiza la operación
-     - p      : parámetros de la operación
-   ===================================================================== */
+   */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
   else raiz.Nucleo = fabrica();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  /* ------------------------------------------------------------------
+  /* 
      1. Esquema (igual al modelo físico de la base de datos)
-     ------------------------------------------------------------------ */
+  */
   const ESQUEMA = {
     USUARIO_SISTEMA: { pk: 'idUsuarioSistema', columnas: ['idUsuarioSistema', 'nombre', 'usuario', 'contrasena', 'rol', 'estado'] },
     MIEMBRO:         { pk: 'idMiembro', columnas: ['idMiembro', 'idEntrenador', 'nombre', 'telefono', 'correo', 'fechaRegistro', 'estado'] },
@@ -42,9 +32,9 @@
     estadosMiembro: ['Activo', 'Inactivo', 'Baja']
   };
 
-  /* ------------------------------------------------------------------
+  /* 
      2. Permisos por rol (RNF-02)
-     ------------------------------------------------------------------ */
+      */
   const PAGINAS = {
     Encargado:  ['dashboard', 'miembros', 'pagos', 'asistencias', 'rutinas', 'alertas', 'reportes', 'administracion'],
     Recepcion:  ['dashboard', 'miembros', 'pagos', 'asistencias', 'alertas'],
@@ -65,9 +55,9 @@
     exportarRespaldo:      ['Encargado']
   };
 
-  /* ------------------------------------------------------------------
+  /* 
      3. Configuración del motor de alertas (RF-03)
-     ------------------------------------------------------------------ */
+      */
   const MOTOR = {
     semanasRecientes: 3,     // periodo reciente (el proyecto indica 2 a 4 semanas)
     semanasReferencia: 8,    // periodo previo usado como "frecuencia habitual"
@@ -80,9 +70,9 @@
     diasPorVencer: 7         // membresías que vencen en los próximos N días
   };
 
-  /* ------------------------------------------------------------------
+  /* 
      4. Utilidades de fecha (formato MySQL: AAAA-MM-DD)
-     ------------------------------------------------------------------ */
+      */
   const dos = (n) => String(n).padStart(2, '0');
   function fechaISO(d) { d = d || new Date(); return d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()); }
   function horaISO(d) { d = d || new Date(); return dos(d.getHours()) + ':' + dos(d.getMinutes()) + ':' + dos(d.getSeconds()); }
@@ -93,9 +83,9 @@
   function esFechaValida(iso) { return /^\d{4}-\d{2}-\d{2}$/.test(String(iso)) && fechaISO(aFecha(iso)) === iso; }
   const redondear = (n, dec = 2) => Math.round(n * Math.pow(10, dec)) / Math.pow(10, dec);
 
-  /* ------------------------------------------------------------------
+  /* 
      5. Errores y validaciones
-     ------------------------------------------------------------------ */
+      */
   class ErrorNegocio extends Error {
     constructor(mensaje, status, codigo) { super(mensaje); this.name = 'ErrorNegocio'; this.status = status || 400; this.codigo = codigo || null; }
   }
@@ -148,11 +138,11 @@
     return fila;
   }
 
-  /* ------------------------------------------------------------------
+  /* 
      6. Motor de análisis de asistencia (RF-03)
         Compara las visitas por semana del periodo reciente contra las
         del periodo de referencia (comportamiento habitual).
-     ------------------------------------------------------------------ */
+      */
   function calcularFrecuencia(fechasAsistencia, fechaRegistro, hoy, cfg) {
     cfg = Object.assign({}, MOTOR, cfg || {});
     hoy = hoy || fechaISO();
@@ -223,9 +213,9 @@
     return { vencidas, nuevas, descartadas };
   }
 
-  /* ------------------------------------------------------------------
+  /* 
      7. Servicios (operaciones del sistema)
-     ------------------------------------------------------------------ */
+      */
   const sinContrasena = (u) => ({ idUsuarioSistema: u.idUsuarioSistema, nombre: u.nombre, usuario: u.usuario, rol: u.rol, estado: u.estado });
 
   async function cargarDatos(repo, sesion) {
