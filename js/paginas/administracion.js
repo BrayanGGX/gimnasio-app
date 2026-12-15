@@ -38,20 +38,65 @@
     document.getElementById('btnNuevo').addEventListener('click', () => formUsuario(null));
   }
 
+
+  const PERMISOS_ROL = {
+    Encargado: 'Encargado — acceso a todos los módulos.',
+    Recepcion: 'Recepción — miembros, pagos, asistencias y alertas.',
+    Entrenador: 'Entrenador — sus miembros, rutinas e historial de asistencia.'
+  };
+  const PERMISOS_TODOS = 'Encargado — todos los módulos. Recepción — miembros, pagos, asistencias y alertas. Entrenador — sus miembros, rutinas e historial de asistencia.';
+
   function formUsuario(u) {
     const nuevo = !u;
     const v = IC.modal({
       titulo: nuevo ? 'Nuevo usuario del sistema' : 'Editar usuario: ' + u.usuario,
       html: '<form class="formulario" novalidate autocomplete="off">' +
-        '<div class="campo ancho-completo"><label for="uNombre">Nombre completo</label><input id="uNombre" name="nombre" required maxlength="100" value="' + esc(u ? u.nombre : '') + '"></div>' +
-        '<div class="campo"><label for="uUsuario">Usuario</label><input id="uUsuario" name="usuario" required maxlength="50" pattern="[A-Za-z0-9._\\-]{3,50}" autocapitalize="none" value="' + esc(u ? u.usuario : '') + '"><span class="ayuda">3 a 50 caracteres, sin espacios.</span></div>' +
-        '<div class="campo"><label for="uPass">Contraseña' + (nuevo ? '' : ' <span class="opcional">(dejar vacío para conservar)</span>') + '</label><input id="uPass" name="contrasena" type="password" minlength="6" autocomplete="new-password"' + (nuevo ? ' required' : '') + '><span class="ayuda">Mínimo 6 caracteres.</span></div>' +
+        '<div class="campo ancho-completo"><label for="uNombre">Nombre completo</label><input id="uNombre" name="nombre" required minlength="3" maxlength="100" value="' + esc(u ? u.nombre : '') + '"></div>' +
+        '<div class="campo"><label for="uUsuario">Usuario</label><input id="uUsuario" name="usuario" required maxlength="50" pattern="[A-Za-z0-9._\\-]{3,50}" autocapitalize="none" value="' + esc(u ? u.usuario : '') + '"><span class="ayuda">3 a 50 caracteres: letras, números, punto, guion o guion bajo (sin espacios).</span></div>' +
         '<div class="campo"><label for="uRol">Rol</label><select id="uRol" name="rol" required>' + IC.opciones(N.CATALOGOS.roles.map((r) => ({ valor: r, texto: IC.NOMBRE_ROL[r] })), u ? u.rol : '', 'Seleccione un rol') + '</select></div>' +
+        '<div class="campo"><label for="uPass">Contraseña' + (nuevo ? '' : ' <span class="opcional">(dejar vacío para conservar)</span>') + '</label><input id="uPass" name="contrasena" type="password" minlength="6" maxlength="72" autocomplete="new-password"' + (nuevo ? ' required' : '') + '><span class="ayuda">Mínimo 6 caracteres.</span></div>' +
+        '<div class="campo"><label for="uConfirmar">Confirmar contraseña</label><input id="uConfirmar" name="confirmar" type="password" maxlength="72" autocomplete="new-password"' + (nuevo ? ' required' : '') + '><span class="ayuda" id="uConfirmarMsg">Escríbala de nuevo.</span></div>' +
         '<div class="campo"><label for="uEstado">Estado</label><select id="uEstado" name="estado" required>' + IC.opciones(['Activo', 'Inactivo'], u ? u.estado : 'Activo') + '</select></div>' +
-        '<div class="caja-info ancho-completo"><strong>Permisos:</strong> Encargado — todos los módulos. Recepción — miembros, pagos, asistencias y alertas. Entrenador — sus miembros, rutinas e historial de asistencia.</div>' +
+        '<div class="caja-info ancho-completo"><strong>Permisos:</strong> ' + esc(u && PERMISOS_ROL[u.rol] ? PERMISOS_ROL[u.rol] : PERMISOS_TODOS) + '</div>' +
         '<div class="acciones-form"><button type="button" class="boton-claro" data-cerrar>Cancelar</button><button type="submit">' + (nuevo ? 'Crear usuario' : 'Guardar cambios') + '</button></div></form>'
     });
-    IC.enviarForm(v.el.querySelector('form'), async (datos) => {
+
+    const form = v.el.querySelector('form');
+
+    
+    const pass = form.querySelector('#uPass');
+    const conf = form.querySelector('#uConfirmar');
+    const msg = form.querySelector('#uConfirmarMsg');
+    function revisarCoincidencia() {
+      const coincide = pass.value === conf.value;
+      if (conf.value === '') {
+        msg.textContent = 'Escríbala de nuevo.';
+        msg.style.color = '';
+      } else if (!coincide) {
+        msg.textContent = 'Las contraseñas no coinciden.';
+        msg.style.color = '#c0392b';
+      } else {
+        msg.textContent = 'Las contraseñas coinciden ✓';
+        msg.style.color = '#27ae60';
+      }
+      conf.setCustomValidity(coincide ? '' : 'Las contraseñas no coinciden.');
+    }
+    pass.addEventListener('input', revisarCoincidencia);
+    conf.addEventListener('input', revisarCoincidencia);
+
+   
+    const selRol = form.querySelector('#uRol');
+    const cajaPermisos = form.querySelector('.caja-info');
+    selRol.addEventListener('change', () => {
+      cajaPermisos.innerHTML = '<strong>Permisos:</strong> ' + esc(PERMISOS_ROL[selRol.value] || PERMISOS_TODOS);
+    });
+
+    IC.enviarForm(form, async (datos) => {
+      if (datos.contrasena !== datos.confirmar) {
+        IC.error(new Error('Las contraseñas no coinciden.'));
+        return;
+      }
+      delete datos.confirmar; // el backend no necesita la confirmación
       if (u) datos.idUsuarioSistema = u.idUsuarioSistema;
       const r = await Api.ejecutar('guardarUsuario', datos);
       v.cerrar(); IC.aviso(r.mensaje); await recargar(); dibujar();
@@ -140,7 +185,7 @@
 
   function alertaYSalir(msg) { IC.aviso(msg); setTimeout(() => { location.href = 'index.html'; }, 1200); }
 
-  /* Carga inicial */
+  
   try { await recargar(); dibujar(); }
   catch (e) { IC.error(e); vista.innerHTML = '<div class="panel">No se pudo cargar la información. ' + esc(e.message) + '</div>'; return; }
 })();
